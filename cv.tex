@@ -1,4 +1,4 @@
-\documentclass[letterpaper,10pt]{article}
+\documentclass[a4paper,10pt]{article}
 
 \usepackage[T1]{fontenc}
 
@@ -36,11 +36,12 @@
 \renewcommand{\footrulewidth}{0pt}
 
 \usepackage{geometry}
-\geometry{top=0.3cm, bottom=0.5cm, left=0.4cm, right=0.4cm}
+\geometry{a4paper, top=0.6cm, bottom=1.0cm, left=0.8cm, right=0.8cm}
 
 \urlstyle{same}
 
 \raggedbottom
+\linespread{1.02}
 \raggedright
 \setlength{\tabcolsep}{0in}
 
@@ -97,6 +98,8 @@
 
 
 \begin{document}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
 
 
 %----------HEADING-----------------
@@ -110,11 +113,11 @@
 
         \vspace{2.5mm}
 
-        {\emph{\large Senior Machine Learning Engineer}}
+        {\emph{\large Senior Machine Learning Software Engineer}}
 
         \vspace{2.5mm}
 
-        {\textbf{5\Plus\,\,years designing, deploying, and scaling production ML systems across computer vision, generative AI, and cloud infrastructure.}}
+        {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\textbf{5\Plus\,\,years building ML systems end to end:\newline LLM agents and MCP services, distributed GPU inference systems.}\par}
     \end{minipage}
     \hfill
     \begin{minipage}[t]{0.215\linewidth}
@@ -132,6 +135,7 @@
 \end{center}
 
 \vspace{-3mm}
+\vfill
 
 %-----------EXPERIENCE-----------------
 \section{Experience}
@@ -143,30 +147,36 @@
 
 \resumeSubheading{Addactis (formerly NamR, acquired in 2025)}{Paris, France}{Senior ML/CV Software Engineer}{2024 - present}
 
-Responsible for production ML systems powering aerial imagery processing and SaaS products:
+\textit{LLM agents \& MCP services}, for the company's actuarial and insurance SaaS products:
 \resumeProjectListStart
+\resumeProjectItem{Co-built a multi-agent assistant (Pydantic-AI, AWS Bedrock) for actuarial reserving: bootstrapped it, designed a typed query language turning requests into deterministic operations; helped build Langfuse eval datasets from user feedback.}
+\resumeProjectItem{Core contributor to an MCP server letting LLM clients (Claude, ChatGPT, Copilot) explain actuarial indicators through their dependency graphs: owned server architecture, OAuth 2.1 (Cognito SSO), and Terraform/AWS Lambda deployment.}
+\resumeProjectListEnd
+
+\vspace{1mm}
+\textit{Computer Vision platform}, as tech lead of the CV team's aerial imagery processing:
+\resumeProjectListStart
+\resumeProjectItem{Built from scratch \texttt{geobase}, the CV team's geospatial ML platform (Python, PostGIS, Terraform, GCP): ingestion, GPU inference.}
+\resumeProjectItem{Rebuilt imagery inference as distributed GPU batch workers coordinated through PostgreSQL (80\% faster, 90\% cheaper), then ran it nationwide: 27,900 aerial images (350M tiles) in 4 days, 36M buildings classified.}
+\resumeProjectItem{Led design through profiling (1.8$\times$ faster decode, 10$\times$ less queue memory) and design docs presented to tech and product teams.}
 \resumeProjectItem{Refactored the team's ML training framework, reducing time from data acquisition to production release by over 50\%.}
-\resumeProjectItem{Redesigned the aerial imagery preprocessing pipeline with serverless Cloud Run APIs, cutting legacy codebase size down and reducing data integration time for ML workflows.}
-\resumeProjectItem{Refactored the aerial imagery inference pipeline into a distributed GPU batch-processing system with PostgreSQL-coordinated workers, achieving an 80\% faster runtime and 90\% lower compute cost on large-scale datasets.}
-\resumeProjectItem{Designed, built, and deployed an AI agent platform (FastAPI \Plus \ Pydantic-AI) integrated into production SaaS insurance products.}
 \resumeProjectListEnd
 
 \resumeSubheading{Finegrain}{Paris, France}{ML/CV Software Engineer}{2024 (4 months)}
 
-State-of-the-art generative model fine-tuning for image editing: 
+Generative AI startup building image-editing models: 
 \resumeProjectListStart
-\resumeProjectItem{Fine-tuned foundation models (SAM, Stable Diffusion) using adapters (LoRA, IP-Adapter) for image editing tasks.}
-\resumeProjectItem{Conducted continuous literature review in generative modeling.}
-\resumeProjectItem{Contributed to the team's high-performance OSS micro-framework for foundation model adaptation (\href{https://github.com/finegrain-ai/refiners}{Refiners}).}
+\resumeProjectItem{Fine-tuned foundation models (SAM, Stable Diffusion) with LoRA and IP-Adapter for image editing, in PyTorch.}
+\resumeProjectItem{Contributed to \href{https://github.com/finegrain-ai/refiners}{\underline{Refiners}}, the team's open-source PyTorch micro-framework for foundation model adaptation.}
 \resumeProjectListEnd
 
 \resumeSubheading{Invoxia}{Paris, France}{R\&D Machine Learning Engineer}{2021 -- 2024}
 
 Led multiple end-to-end ML projects from research to deployment:
 \resumeProjectListStart
-\resumeProjectItem{Designed a CV-based signal processing model to estimate canine respiratory rate from accelerometer data, achieving 98.5\% accuracy (\href{https://www.biorxiv.org/content/10.1101/2023.06.09.544347v1}{preprint available}).}
-\resumeProjectItem{Researched and adapted neural architectures (CNNs, Vision Transformers), focusing on model compression for embedded deployment.}
-\resumeProjectItem{Contributed to the inference system for trained models, serving 10k\Plus \ devices via batch processing through Kubernetes and AWS SageMaker, with real-time monitoring platform (Grafana, Prometheus).}
+\resumeProjectItem{Designed a CV-based model estimating canine respiratory rate from accelerometer data: 98.5\% accuracy (\href{https://www.biorxiv.org/content/10.1101/2023.06.09.544347v1}{\underline{preprint}}).}
+\resumeProjectItem{Adapted and compressed CNN and Vision Transformer models to run on embedded devices.}
+\resumeProjectItem{Contributed to batch inference serving 10k\Plus \ devices (Kubernetes, AWS SageMaker), monitored with Grafana and Prometheus.}
 \resumeProjectListEnd
 
 % \resumeSubheading{Institut Louis Bachelier}{Paris, France}{End-of-Studies Internship}{2020 (6 months)}
@@ -188,6 +198,7 @@ Led multiple end-to-end ML projects from research to deployment:
 
 
 \vspace{-4mm}
+\vfill
 
 %-----------EDUCATION-----------------
 \section{Education}
@@ -213,16 +224,17 @@ Led multiple end-to-end ML projects from research to deployment:
 
 
 \vspace{-2mm}
+\vfill
 
 %-----------COMPETENCES TECHNIQUES + LANGUES -----------------
 \begin{minipage}[t]{0.65\linewidth}
     \section{Technical Skills}
     \resumeSubHeadingListStart
-		\resumeSubItem{Programming}{advanced knowledge of Python (multithreaded programming, async programming); intermediate knowledge of C\Plus\Plus \,/ C / Bash.}
-    \resumeSubItem{Deep Learning}{PyTorch, TensorFlow, Keras.}
-    \resumeSubItem{MLOps \& Infrastructure}{Docker, Kubernetes, Terraform, NVIDIA Triton, PyTriton, CI/CD (GitLab), experiment tracking (WandB, ClearML).}
-    \resumeSubItem{Databases}{PostgreSQL, PostGIS.}
-    \resumeSubItem{Cloud Platforms}{Google Cloud Platform (GCP), Amazon Web Services (AWS).}
+		\resumeSubItem{Programming}{advanced Python (async, FastAPI, Pydantic); Bash; basic C\Plus\Plus \,/ C.}
+    \resumeSubItem{ML \& GenAI}{PyTorch; LLM agents (Pydantic-AI, MCP); Langfuse evals; LoRA.}
+    \resumeSubItem{MLOps \& Infrastructure}{Docker, Kubernetes, Terraform, GitLab CI, WandB.}
+    \resumeSubItem{Data \& Geospatial}{PostgreSQL, PostGIS, BigQuery, GDAL / rasterio.}
+    \resumeSubItem{Cloud Platforms}{GCP (GPU VMs, Cloud Run), AWS (Lambda, SageMaker).}
     \resumeSubHeadingListEnd
     \end{minipage}
 \hfill
@@ -235,7 +247,7 @@ Led multiple end-to-end ML projects from research to deployment:
 \end{minipage}
 
 
-% \vspace{0.5mm}
+\vfill
 
 %-----------PROJECTS-----------------
 \section{Personal Projects and Diverse Interests}
