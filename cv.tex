@@ -156,9 +156,9 @@
 \vspace{1mm}
 \textit{Computer Vision platform}, as tech lead of the CV team's aerial imagery processing:
 \resumeProjectListStart
-\resumeProjectItem{Built from scratch \texttt{geobase}, the CV team's geospatial ML platform (Python, PostGIS, Terraform, GCP): ingestion, GPU inference.}
-\resumeProjectItem{Rebuilt imagery inference as distributed GPU batch workers coordinated through PostgreSQL, each pipelining CPU-bound decoding with GPU-bound inference (80\% faster, 90\% cheaper), then ran it nationwide: 27,900 aerial images (350M tiles) in 4 days, 36M buildings classified.}
-\resumeProjectItem{Led design through profiling: parallel JP2 decode (1.8$\times$ faster), bounded queues with backpressure (10$\times$ less queue memory), and VM sizing at the CPU/GPU saturation point.}
+\resumeProjectItem{Built from scratch \texttt{geobase}, a geospatial ML platform (PostGIS, Terraform, GCP): serverless ETL feeding GPU inference.}
+\resumeProjectItem{Rebuilt imagery inference as distributed GPU batch workers coordinated through PostgreSQL, each pipelining CPU-bound decoding with GPU-bound inference (5$\times$ faster, 10$\times$ cheaper than the legacy pipeline); ran it France-wide: 350M~tiles in 4~days.}
+\resumeProjectItem{Led design through profiling: found CPU-bound JP2 decoding, not GPU inference, was the bottleneck; sized VMs accordingly.}
 \resumeProjectItem{Refactored the team's ML training framework, reducing time from data acquisition to production release by over 50\%.}
 \resumeProjectListEnd
 
